@@ -440,9 +440,9 @@
 <body>
 
 <style id="kimlab-css">
-  :root{ --k1:#9c6b23; --k2:#3f6f57; --k3:#2f5f8a; --k4:#7a4f9a; --k5:#7d7a1e; --k6:#9a3b28; --k7:#5b6770; --k8:#b0306a; --k9:#1f7f86; --k10:#5a4fb0; --k11:#2e7d32; --k12:#8a5a3c; --k13:#c0571a; --k14:#8f2f8f; --k15:#4d7a12; --k16:#a0522d; --k17:#2b6cb0; --k18:#0f766e; --k19:#b45309; --k20:#6d28d9; --k21:#be123c; }
-  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --k1:#d9a44e; --k2:#86bd9f; --k3:#7fb0dc; --k4:#c39be0; --k5:#c9c86a; --k6:#e08b6f; --k7:#a9b6bf; --k8:#ec80b0; --k9:#6fd0d6; --k10:#a99cf0; --k11:#7ccf80; --k12:#d1a585; --k13:#f29a5e; --k14:#e08be0; --k15:#a6d36b; --k16:#e3a47a; --k17:#8fbff0; --k18:#5eead4; --k19:#fbbf24; --k20:#c4b5fd; --k21:#fda4af; } }
-  :root[data-theme="dark"]{ --k1:#d9a44e; --k2:#86bd9f; --k3:#7fb0dc; --k4:#c39be0; --k5:#c9c86a; --k6:#e08b6f; --k7:#a9b6bf; --k8:#ec80b0; --k9:#6fd0d6; --k10:#a99cf0; --k11:#7ccf80; --k12:#d1a585; --k13:#f29a5e; --k14:#e08be0; --k15:#a6d36b; --k16:#e3a47a; --k17:#8fbff0; --k18:#5eead4; --k19:#fbbf24; --k20:#c4b5fd; --k21:#fda4af; }
+  :root{ --k1:#9c6b23; --k2:#3f6f57; --k3:#2f5f8a; --k4:#7a4f9a; --k5:#7d7a1e; --k6:#9a3b28; --k7:#5b6770; --k8:#b0306a; --k9:#1f7f86; --k10:#5a4fb0; --k11:#2e7d32; --k12:#8a5a3c; --k13:#c0571a; --k14:#8f2f8f; --k15:#4d7a12; --k16:#a0522d; --k17:#2b6cb0; --k18:#0f766e; --k19:#b45309; --k20:#6d28d9; --k21:#be123c; --k22:#0369a1; }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --k1:#d9a44e; --k2:#86bd9f; --k3:#7fb0dc; --k4:#c39be0; --k5:#c9c86a; --k6:#e08b6f; --k7:#a9b6bf; --k8:#ec80b0; --k9:#6fd0d6; --k10:#a99cf0; --k11:#7ccf80; --k12:#d1a585; --k13:#f29a5e; --k14:#e08be0; --k15:#a6d36b; --k16:#e3a47a; --k17:#8fbff0; --k18:#5eead4; --k19:#fbbf24; --k20:#c4b5fd; --k21:#fda4af; --k22:#7dd3fc; } }
+  :root[data-theme="dark"]{ --k1:#d9a44e; --k2:#86bd9f; --k3:#7fb0dc; --k4:#c39be0; --k5:#c9c86a; --k6:#e08b6f; --k7:#a9b6bf; --k8:#ec80b0; --k9:#6fd0d6; --k10:#a99cf0; --k11:#7ccf80; --k12:#d1a585; --k13:#f29a5e; --k14:#e08be0; --k15:#a6d36b; --k16:#e3a47a; --k17:#8fbff0; --k18:#5eead4; --k19:#fbbf24; --k20:#c4b5fd; --k21:#fda4af; --k22:#7dd3fc; }
   .variant.evt{ border-left:3px solid var(--k8); }
   .sw-k{ display:inline-block; width:22px; height:0; border-top:2.4px solid currentColor; }
   .sw-base{ display:inline-block; width:22px; height:0; border-top:1.6px dashed var(--ink-soft); }
@@ -645,6 +645,10 @@
       <div class="variant"><h3>🛡️ TOPGUARD · 평균이 버틸 때만 채우기 <span class="tagk">11-27 추가</span></h3>
         <p class="what">TOPUP_BETTER 와 같지만, 7일 평균이 진입 때보다 0.25σ 넘게 내려왔으면(김프 수준 자체가 내려앉는 중) 채우지 않습니다. 비교 대상은 TOPUP_BETTER 입니다.</p>
         <p class="num-line">백테스트 엔진에 채우기가 없어 가상 장부로만 봅니다.</p></div>
+      <div class="variant"><h3>💵 TP20 · 2% 익절 (약 $50) <span class="tagk">11-28 추가 · 백테스트 중립~열세</span></h3>
+        <p class="what">BASE 와 모두 같고, 실매도 김프가 «평균 진입 김프 + 수수료 0.18 + 2%p» 를 넘으면 σ 청산선에 닿기 전이라도 익절합니다. 포지션 $2,500 기준 약 $50.</p>
+        <p class="num-line">계기: 11-19~20 진입한 STRK·ZKP·UNI·HBAR·ZAMA 가 +$30~55 찍고 본전 근처로 돌아옴(시장 김프 11-14 2.2% → 11-26 0.3%). 사후로 $50 익절이면 +$116 vs 실제 +$18. 하지만 5년 백테스트에서 2% 익절은 P 0.40·0.06·0.50·0.47 — 익절에 걸린 거래의 68~80%는 그대로 두면 더 벌었음.</p>
+        <p class="warn">이번 같은 «평균 붕괴» 국면이 얼마나 자주 오는지 보는 감시용. BASE 보다 확실히 나으면 실전 적용을 다시 여쭙니다.</p></div>
       <div class="variant"><h3>🚪 BEXIT · 전제 깨지면 본전 청산 <span class="tagk">11-27 추가 · 백테스트 엇갈림</span></h3>
         <p class="what">보유 3일 뒤 평균이 진입 김프 + 0.5σ 안으로 내려왔으면(평균 회귀 전제가 깨짐) 김프가 진입 + 0.18%p(수수료)를 넘는 첫 회차에 나옵니다. 평소 청산선은 그대로.</p>
         <p class="num-line">백테스트: 24~26 P 0.26, 21~23 P 0.86, 스프레드 2배 0.77·0.31 — 엇갈림.</p></div>
@@ -692,8 +696,8 @@
   var kst = function(iso){ if (!iso) return '—'; var d = new Date(new Date(iso).getTime() + 9 * 3600e3); return d.toISOString().slice(5, 16).replace('T', ' '); };
   var empty = function(n, msg){ return '<tr><td class="empty-row" colspan="' + n + '">' + msg + '</td></tr>'; };
   var get = function(p){ return fetch(RAW + p + '?t=' + Math.floor(Date.now() / 120000), { cache: 'no-store' }).then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); };
-  var ORDER = ['BASE', 'ADD15', 'EXIT075', 'FUND', 'IDLE_USDT', 'UPBIT', 'COMBO', 'NOUZ', 'EVT', 'EVT_SLOT', 'TOPUP', 'TOPUP_BETTER', 'EXIT100', 'TAILWIND', 'LEGTRAIL', 'LEGTRAIL2', 'EDGE25', 'ROBUST', 'SPIKE25', 'TOPGUARD', 'BEXIT', 'SCOUT'];
-  var COLOR = { ADD15: '--k1', EXIT075: '--k2', FUND: '--k3', IDLE_USDT: '--k4', UPBIT: '--k5', COMBO: '--k6', NOUZ: '--k7', EVT: '--k8', EVT_SLOT: '--k9', TOPUP: '--k10', TOPUP_BETTER: '--k11', EXIT100: '--k12', TAILWIND: '--k13', LEGTRAIL: '--k14', LEGTRAIL2: '--k15', EDGE25: '--k17', SCOUT: '--k16', ROBUST: '--k18', SPIKE25: '--k19', TOPGUARD: '--k20', BEXIT: '--k21' };
+  var ORDER = ['BASE', 'ADD15', 'EXIT075', 'FUND', 'IDLE_USDT', 'UPBIT', 'COMBO', 'NOUZ', 'EVT', 'EVT_SLOT', 'TOPUP', 'TOPUP_BETTER', 'EXIT100', 'TAILWIND', 'LEGTRAIL', 'LEGTRAIL2', 'EDGE25', 'ROBUST', 'SPIKE25', 'TOPGUARD', 'TP20', 'BEXIT', 'SCOUT'];
+  var COLOR = { ADD15: '--k1', EXIT075: '--k2', FUND: '--k3', IDLE_USDT: '--k4', UPBIT: '--k5', COMBO: '--k6', NOUZ: '--k7', EVT: '--k8', EVT_SLOT: '--k9', TOPUP: '--k10', TOPUP_BETTER: '--k11', EXIT100: '--k12', TAILWIND: '--k13', LEGTRAIL: '--k14', LEGTRAIL2: '--k15', EDGE25: '--k17', SCOUT: '--k16', ROBUST: '--k18', SPIKE25: '--k19', TOPGUARD: '--k20', BEXIT: '--k21', TP20: '--k22' };
   var VENUE = { bithumb: '빗썸', upbit: '업비트' };
   function mdd(vals){ var pk = -Infinity, m = 0; vals.forEach(function(v){ if (v > pk) pk = v; if (pk > 0) m = Math.min(m, v / pk - 1); }); return m; }
   function badge(j){
