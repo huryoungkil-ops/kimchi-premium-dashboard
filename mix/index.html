@@ -487,6 +487,7 @@
   <section class="tiles" aria-label="백만장자 배분 요약">
     <div class="tile"><div class="label">본 장부 (LS 60 · 코어 25 · T1 15)</div><div class="value" id="p-mix">—</div><div class="sub" id="p-mix-sub">—</div></div>
     <div class="tile"><div class="label">비교: T1 없이 (LS 70 · 코어 30)</div><div class="value" id="p-not1">—</div><div class="sub" id="p-not1-sub">—</div></div>
+    <div class="tile"><div class="label">LS 70 · BTC 추세 vt30 30 (11-29 시작)</div><div class="value" id="p-lsvt">—</div><div class="sub" id="p-lsvt-sub">—</div></div>
     <div class="tile"><div class="label">비교: BTC 변동성 목표 40%</div><div class="value" id="p-vt">—</div><div class="sub" id="p-vt-sub">—</div></div>
     <div class="tile"><div class="label">비교: BTC 코어 혼자</div><div class="value" id="p-core">—</div><div class="sub" id="p-core-sub">—</div></div>
   </section>
@@ -683,6 +684,7 @@
     var B = (st.books || {}).mix, V = st.vt || {}, VL = V.last || {};
     tile('mix', 'p-mix', st.last && st.last.coreSrc === 'usdt' ? ' · 코어 몫 USDT 웃돈' : '');
     tile('mix_no_t1', 'p-not1');
+    tile('ls70_vt30', 'p-lsvt', ' · 매월 재조정');
     tile('vt40', 'p-vt', VL.expo != null ? ' · 노출 ' + VL.expo.toFixed(2) + '배' : '');
     tile('core_ref', 'p-core');
 
@@ -704,6 +706,7 @@
     chart($('p-chart'), $('p-legend'), days.map(function(x){ return x.slice(5); }), [
       { name: '본 장부', v: line('mix'), c: '--accent', w: 2.8 },
       { name: 'T1 없이', v: line('mix_no_t1'), c: '--good', dash: '5 3' },
+      { name: 'LS70·vt30', v: line('ls70_vt30'), c: '--accent', dash: '4 2', w: 2 },
       { name: 'VT40', v: line('vt40'), c: '--danger', dash: '6 3' },
       { name: '롱숏', v: line('ls_ref'), c: '--watch', dash: '2 3' },
       { name: '코어', v: line('core_ref'), c: '--ink-soft', dash: '2 3' },
