@@ -497,6 +497,18 @@
     <div class="equity-chart" id="pp-chart"></div>
   </section>
 
+  <section id="hi-sec" aria-labelledby="hi-h">
+    <h2 id="hi-h">비교 장부 · 모멘텀+캐리+52주 고점 · 2026-12-01 시작</h2>
+    <p class="section-sub">같은 회계에 점수만 «52주 고점 근접도»(어제 종가 ÷ 1년 최고가)를 더했습니다. 백테스트(LS 2단계)에서 2026년 정체를 피한 유일한 판이지만 결과를 본 뒤 눈에 띈 것이라, 3개월 이상 본 장부와 나란히 돌려 판정합니다. 실선 = 52주 고점판, 점선 = 본 장부(같은 날 $10,000로 맞춤).</p>
+    <div class="tiles" aria-label="비교 장부 요약">
+      <div class="tile"><div class="label">52주 고점판 평가액</div><div class="value" id="hi-eq">—</div><div class="sub" id="hi-eq-sub">—</div></div>
+      <div class="tile"><div class="label">같은 기간 본 장부</div><div class="value" id="hi-base">—</div><div class="sub" id="hi-base-sub">—</div></div>
+      <div class="tile"><div class="label">최근 90일 샤프 (52주판)</div><div class="value" id="hi-sh">—</div><div class="sub" id="hi-sh-sub">—</div></div>
+      <div class="tile"><div class="label">지금 들고 있는 종목</div><div class="value" id="hi-n">—</div><div class="sub" id="hi-picks">—</div></div>
+    </div>
+    <div class="equity-chart" id="hi-chart"></div>
+  </section>
+
   <section id="live-sec" aria-labelledby="live-h">
     <div class="live-head"><h2 id="live-h" style="margin:0">실전 기록 (종료) · Binance 서브계정 futures02 · 2026-10-18 23:44 ~ 11-28 20:45 KST</h2><span class="mode-badge paper" id="lv-mode"><i class="pulse"></i>확인 중</span></div>
     <p class="paper-status" id="lv-status">실전 데이터를 불러오는 중…</p>
@@ -700,10 +712,37 @@
     $('pp-back').textContent = !full ? '판정 전' : sh >= 1 ? '✅ 조건 충족 — 제안 예정' : '아직 아님';
     chart($('pp-chart'), [{ v: pe.map(function(r){ return [r[0].slice(5), r[1]]; }) }], function(v){ return '$' + Math.round(v).toLocaleString('en-US'); });
   }
+  // ---------- 비교 장부 ls_hi52 (2026-11-30) — ls-live.json 의 hiEquity [[day, equity]] · hiPicks ----------
+  function renderHi(d){
+    var he = (d.hiEquity || []).filter(function(r){ return r[1] > 0; });
+    if (!he.length) { $('hi-eq-sub').textContent = '첫 기록 전 (매일 09:05 KST 계산)'; $('hi-chart').innerHTML = '<p class="section-sub" style="margin:8px">첫 기록이 쌓이면 여기에 추이가 그려집니다.</p>'; return; }
+    var seed = 10000, last = he[he.length - 1][1], d0 = he[0][0];
+    var pm = {}; (d.paperEquity || []).forEach(function(r){ pm[r[0]] = r[1]; });
+    var b0 = pm[d0], base = he.map(function(r){ return [r[0].slice(5), b0 && pm[r[0]] ? seed * pm[r[0]] / b0 : null]; });
+    $('hi-eq').textContent = usd(last);
+    $('hi-eq-sub').innerHTML = '<span class="' + cls(last - seed) + '">' + pct(last / seed - 1) + '</span> · ' + he[he.length - 1][0] + ' 기준';
+    var bl = base[base.length - 1][1];
+    $('hi-base').textContent = bl ? usd(bl) : '—';
+    $('hi-base-sub').innerHTML = bl ? '<span class="' + cls(bl - seed) + '">' + pct(bl / seed - 1) + '</span> · 차이 ' + pct((last - bl) / seed) : '본 장부 기록 대기';
+    var w = he.slice(-91), rets = [];
+    for (var i = 1; i < w.length; i++) rets.push(w[i][1] / w[i - 1][1] - 1);
+    var m = rets.reduce(function(a, b){ return a + b; }, 0) / (rets.length || 1);
+    var sd = Math.sqrt(rets.reduce(function(a, b){ return a + (b - m) * (b - m); }, 0) / Math.max(1, rets.length - 1));
+    var sh = sd > 0 ? m / sd * Math.sqrt(365) : null;
+    $('hi-sh').textContent = sh == null ? '—' : sh.toFixed(2);
+    $('hi-sh-sub').textContent = '하루 수익률 ' + rets.length + '일치' + (rets.length >= 90 ? '' : ' (90일이 차면 판정)');
+    var pk = d.hiPicks || {}, c = function(x){ return esc(x.sym.replace(/USDT$/, '')); };
+    $('hi-n').textContent = pk.longs ? (pk.longs.length + pk.shorts.length) + '개' : '—';
+    $('hi-picks').innerHTML = pk.longs ? '롱 ' + pk.longs.map(c).join(', ') + '<br>숏 ' + pk.shorts.map(c).join(', ') : '—';
+    var ser = [{ v: he.map(function(r){ return [r[0].slice(5), r[1]]; }) }];
+    if (base.every(function(p){ return p[1] != null; })) ser.push({ v: base });
+    chart($('hi-chart'), ser, function(v){ return '$' + Math.round(v).toLocaleString('en-US'); });
+  }
   function renderLive(d){
     var mode = d.mode, acct = d.account || {}, rk = d.risk || {}, lim = rk.limits || {}, seed = d.seedUsd || 4000;
     var badge = $('lv-mode');
     renderPaper(d);
+    try { renderHi(d); } catch (e) {}
     if (d.liveEnded && mode !== 'live') {
       badge.className = 'mode-badge dry'; badge.innerHTML = '실전 종료 · 전부 청산';
       $('lv-status').textContent = '2026-11-28 20:45 KST 사용자 결정으로 실전 종료 — 22개 포지션 전부 청산(실패 0, 잔량 0). 2026년 들어 성과가 정체돼(백테스트 1~9월 +3.8%, 실전 10-18~11-28 −4.1%) 실제 돈은 뺐습니다. 아래는 실전 기간의 기록이고, 지금 잔고는 포지션 없이 남은 지갑입니다.';
