@@ -486,6 +486,16 @@
       <tbody id="l-pos"></tbody>
     </table></div>
   </section>
+  <section id="lx-sec" aria-labelledby="lx-h">
+    <h2 id="lx-h">🎰 루나 복권 · 시드 $10,000 (가상) · 2026-12-03 시작</h2>
+    <p class="section-sub">«진짜 루나 사태 때 떼돈, 다 잃어도 되는 소액» 장부입니다. 평소엔 쉬다가 <strong>스테이블코인이 $0.98 아래로 60분</strong>(→ 연결 토큰 ENA·WLFI·SKY·BNB 숏, 건 돈 20%) 또는 <strong>붕괴 구조 토큰이 하루 −25%</strong>(→ 숏 10%)일 때만 숏합니다. 2.5배로 매일 다시 맞춰 복리로 불리고, 반등에 청산되면 그 건 돈은 0이 됩니다. 백테스트: UST 디페그 신호였다면 루나 숏 1건이 건 돈의 약 45배, 급락 신호만으로 루나 사건 계좌 +326% (근거: research_notes/루나 가속 숏).</p>
+    <div class="tiles" aria-label="루나 복권 요약">
+      <div class="tile"><div class="label">평가액</div><div class="value" id="lx-eq">—</div><div class="sub" id="lx-eq-sub">—</div></div>
+      <div class="tile"><div class="label">보유 숏</div><div class="value" id="lx-n">—</div><div class="sub" id="lx-pos">—</div></div>
+      <div class="tile"><div class="label">스테이블 감시</div><div class="value" id="lx-peg">—</div><div class="sub" id="lx-peg-sub">USDe·USD1·USDS·BFUSD·USDC·FDUSD 등 5분마다</div></div>
+      <div class="tile"><div class="label">급락 감시 토큰</div><div class="value" id="lx-w">—</div><div class="sub" id="lx-w-sub">—</div></div>
+    </div>
+  </section>
   <section>
     <h2>평가액 추이</h2>
     <p class="section-sub">하루 한 번 기록(달러). 빨강 = 합계, 회색 = 숏 장부.</p>
@@ -710,6 +720,18 @@
       .catch(function(e){ loaded[tab] = false; $({ turtle: 't-status', luna: 'l-status', ls: 's-status' }[tab]).textContent = '봇 데이터를 불러오지 못했습니다 — ' + e.message; });
   }
   load("luna");
+  // 루나 복권 (paper-lunax/lunax.json, 2026-12-03)
+  fetch(RAW + 'paper-lunax/lunax.json?t=' + Math.floor(Date.now() / 300000), { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    if (!d || !d.state) return;
+    var st = d.state, eq = (d.equity || []).filter(function(r){ return r.strategy === 'lunax'; }), last = eq.length ? eq[eq.length - 1].equity : st.cash;
+    var fmt = function(v){ return '$' + Math.round(v).toLocaleString('en-US'); };
+    $('lx-eq').textContent = fmt(last); $('lx-eq-sub').textContent = ((last / st.seed - 1) * 100).toFixed(1) + '% · 현금 ' + fmt(st.cash);
+    var ps = Object.keys(st.pos || {});
+    $('lx-n').textContent = ps.length + '개'; $('lx-pos').textContent = ps.length ? ps.map(function(k){ var p = st.pos[k]; return k.replace(/USDT$/, '') + ' (건 돈 ' + fmt(p.B) + ')'; }).join(', ') : '대기 중 — 신호 없음';
+    var pg = Object.keys(st.peg || {}).filter(function(k){ return st.peg[k] && st.peg[k].since; });
+    $('lx-peg').textContent = pg.length ? '⚠️ ' + pg.join(', ') : '이상 없음';
+    $('lx-w').textContent = (st.live || []).length + '개'; $('lx-w-sub').textContent = (st.live || []).map(function(x){ return x.replace(/USDT$/, ''); }).join(' · ') + ' — 하루 −25%면 숏';
+  }).catch(function(){});
 })();
 </script>
 
