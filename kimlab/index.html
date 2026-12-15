@@ -440,9 +440,9 @@
 <body>
 
 <style id="kimlab-css">
-  :root{ --k1:#9c6b23; --k2:#3f6f57; --k3:#2f5f8a; --k4:#7a4f9a; --k5:#7d7a1e; --k6:#9a3b28; --k7:#5b6770; --k8:#b0306a; --k9:#1f7f86; --k10:#5a4fb0; --k11:#2e7d32; --k12:#8a5a3c; --k13:#c0571a; --k14:#8f2f8f; --k15:#4d7a12; --k16:#a0522d; --k17:#2b6cb0; --k18:#0f766e; --k19:#b45309; --k20:#6d28d9; --k21:#be123c; --k22:#0369a1; --k23:#7c2d12; }
-  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --k1:#d9a44e; --k2:#86bd9f; --k3:#7fb0dc; --k4:#c39be0; --k5:#c9c86a; --k6:#e08b6f; --k7:#a9b6bf; --k8:#ec80b0; --k9:#6fd0d6; --k10:#a99cf0; --k11:#7ccf80; --k12:#d1a585; --k13:#f29a5e; --k14:#e08be0; --k15:#a6d36b; --k16:#e3a47a; --k17:#8fbff0; --k18:#5eead4; --k19:#fbbf24; --k20:#c4b5fd; --k21:#fda4af; --k22:#7dd3fc; --k23:#fdba74; } }
-  :root[data-theme="dark"]{ --k1:#d9a44e; --k2:#86bd9f; --k3:#7fb0dc; --k4:#c39be0; --k5:#c9c86a; --k6:#e08b6f; --k7:#a9b6bf; --k8:#ec80b0; --k9:#6fd0d6; --k10:#a99cf0; --k11:#7ccf80; --k12:#d1a585; --k13:#f29a5e; --k14:#e08be0; --k15:#a6d36b; --k16:#e3a47a; --k17:#8fbff0; --k18:#5eead4; --k19:#fbbf24; --k20:#c4b5fd; --k21:#fda4af; --k22:#7dd3fc; --k23:#fdba74; }
+  :root{ --k1:#9c6b23; --k2:#3f6f57; --k3:#2f5f8a; --k4:#7a4f9a; --k5:#7d7a1e; --k6:#9a3b28; --k7:#5b6770; --k8:#b0306a; --k9:#1f7f86; --k10:#5a4fb0; --k11:#2e7d32; --k12:#8a5a3c; --k13:#c0571a; --k14:#8f2f8f; --k15:#4d7a12; --k16:#a0522d; --k17:#2b6cb0; --k18:#0f766e; --k19:#b45309; --k20:#6d28d9; --k21:#be123c; --k22:#0369a1; --k23:#7c2d12; --k24:#155e75; --k25:#854d0e; --k26:#86198f; --k27:#3f6212; --k28:#9f1239; }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --k1:#d9a44e; --k2:#86bd9f; --k3:#7fb0dc; --k4:#c39be0; --k5:#c9c86a; --k6:#e08b6f; --k7:#a9b6bf; --k8:#ec80b0; --k9:#6fd0d6; --k10:#a99cf0; --k11:#7ccf80; --k12:#d1a585; --k13:#f29a5e; --k14:#e08be0; --k15:#a6d36b; --k16:#e3a47a; --k17:#8fbff0; --k18:#5eead4; --k19:#fbbf24; --k20:#c4b5fd; --k21:#fda4af; --k22:#7dd3fc; --k23:#fdba74; --k24:#67e8f9; --k25:#fde047; --k26:#f0abfc; --k27:#bef264; --k28:#fda4af; } }
+  :root[data-theme="dark"]{ --k1:#d9a44e; --k2:#86bd9f; --k3:#7fb0dc; --k4:#c39be0; --k5:#c9c86a; --k6:#e08b6f; --k7:#a9b6bf; --k8:#ec80b0; --k9:#6fd0d6; --k10:#a99cf0; --k11:#7ccf80; --k12:#d1a585; --k13:#f29a5e; --k14:#e08be0; --k15:#a6d36b; --k16:#e3a47a; --k17:#8fbff0; --k18:#5eead4; --k19:#fbbf24; --k20:#c4b5fd; --k21:#fda4af; --k22:#7dd3fc; --k23:#fdba74; --k24:#67e8f9; --k25:#fde047; --k26:#f0abfc; --k27:#bef264; --k28:#fda4af; }
   .variant.evt{ border-left:3px solid var(--k8); }
   .sw-k{ display:inline-block; width:22px; height:0; border-top:2.4px solid currentColor; }
   .sw-base{ display:inline-block; width:22px; height:0; border-top:1.6px dashed var(--ink-soft); }
@@ -652,6 +652,20 @@
       <div class="variant"><h3>🚪 BEXIT · 전제 깨지면 본전 청산 <span class="tagk">11-27 추가 · 백테스트 엇갈림</span></h3>
         <p class="what">보유 3일 뒤 평균이 진입 김프 + 0.5σ 안으로 내려왔으면(평균 회귀 전제가 깨짐) 김프가 진입 + 0.18%p(수수료)를 넘는 첫 회차에 나옵니다. 평소 청산선은 그대로.</p>
         <p class="num-line">백테스트: 24~26 P 0.26, 21~23 P 0.86, 스프레드 2배 0.77·0.31 — 엇갈림.</p></div>
+      <div class="variant"><h3>🧱 FLOOR10 · 최소 수익 바닥 <span class="tagk">11-29 추가 · 실전 적용 중</span></h3>
+        <p class="what">보유 7일 동안 청산선이 <b>진입 김프 + 1.0%p</b>(수수료 포함) 아래로 내려가지 않습니다. 7일 평균이 김프 하락을 따라 내려와 익절선이 본전이 되는 문제를 막습니다. 실전에 이미 적용한 규칙이며, 여기서는 바닥이 없는 BASE 와 견줘 실제로 도움이 되는지 봅니다.</p>
+        <p class="num-line">백테스트: 5년 4조건 모두 우위, 낙폭 감소. 12-15 «달러 기준 바닥»(가격 하락분까지 반영)으로 바꾸는 안은 두 기간 모두 연 −1~2%p 로 기각.</p></div>
+      <div class="variant"><h3>⚓ ANCHOR · 기준점 붙잡기 <span class="tagk">11-29 추가</span></h3>
+        <p class="what">청산선의 중심을 <b>max(지금 7일 평균, 진입 때 평균 − 0.5σ)</b> 로 잡습니다. 평균이 내려와도 진입 때보다 0.5σ 넘게는 따라 내려가지 않습니다. 비교 대상 BASE.</p>
+        <p class="warn">판정은 다른 장부와 같은 기준(BASE 청산 30건 + 8주).</p></div>
+      <div class="variant"><h3>🔁 DOWNSWAP · 하락장 환승 <span class="tagk">11-27 추가 · 실전 적용 중</span></h3>
+        <p class="what">7일 평균이 내려가는 보유 자리에서 수수료 + 0.2%p 넘게 이익이 나면 팔고, 자리·예산이 막혀 못 들어간 «평균이 내려가지 않는» 더 큰 기회로 갈아탑니다(하루 한 번). 실전과 같은 함수(src/downswap.js)를 씁니다. 사용자 아이디어.</p>
+        <p class="num-line">실전 첫 환승 12-11: WLFI +$13.51 확정 → 노린 PONS 는 신호가 사라져 못 사고, 빈 예산은 BLESS(+$41.49)로.</p></div>
+      <div class="variant"><h3>🪜 SPECIAL · 특별 채우기 +1자리 <span class="tagk">12-08 추가 · 실전 적용 중</span></h3>
+        <p class="what">김프가 −11% / −18% / −25% 로 깊어질 때마다 계획 위에 1/3 자리씩 더 삽니다(합계 한 자리). 실전과 같은 규칙(src/special.js). 비교 대상은 <b>TOPUP_BETTER</b>.</p></div>
+      <div class="variant"><h3>🪜 SPECIAL2 · 특별 채우기 +2자리 <span class="tagk">12-08 추가</span></h3>
+        <p class="what">SPECIAL 과 같은 사다리를 두 자리까지. 실전 특별 채우기를 두 자리로 늘릴지 판단하려는 장부입니다. 비교 대상은 <b>TOPUP_BETTER</b>.</p>
+        <p class="warn">특별 채우기 사례가 쌓이면 SPECIAL 과 견줘 «두 자리로 늘릴지» 먼저 말씀드립니다.</p></div>
       <div class="variant"><h3>📏 SIG055 · 최소 σ 0.55 <span class="tagk">12-15 추가 · 백테스트 엇갈림</span></h3>
         <p class="what">BASE 와 모두 같고, 7일 김프 변동폭 <b>σ 가 0.55% 미만</b>인 종목은 새로 진입하지 않습니다. 「σ 가 작은 코인은 벌 폭이 작다」는 생각을 시험합니다.</p>
         <p class="num-line">백테스트(실전 맞춤, 5분봉): 24~26 연 14.49→15.74% · 낙폭 −5.12→−3.68%, 21~23 연 13.44→13.32% · 낙폭 −4.14→−3.85%. 낙폭은 두 기간 모두 좋아졌지만 21~23 수익이 조금 줄어 기준 미달. σ 0.5·0.6 에서는 결과가 들쭉날쭉(소수 거래에 좌우).</p>
@@ -700,8 +714,8 @@
   var kst = function(iso){ if (!iso) return '—'; var d = new Date(new Date(iso).getTime() + 9 * 3600e3); return d.toISOString().slice(5, 16).replace('T', ' '); };
   var empty = function(n, msg){ return '<tr><td class="empty-row" colspan="' + n + '">' + msg + '</td></tr>'; };
   var get = function(p){ return fetch(RAW + p + '?t=' + Math.floor(Date.now() / 120000), { cache: 'no-store' }).then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); };
-  var ORDER = ['BASE', 'ADD15', 'EXIT075', 'FUND', 'IDLE_USDT', 'UPBIT', 'COMBO', 'NOUZ', 'EVT', 'EVT_SLOT', 'TOPUP', 'TOPUP_BETTER', 'EXIT100', 'TAILWIND', 'LEGTRAIL', 'LEGTRAIL2', 'EDGE25', 'ROBUST', 'SPIKE25', 'TOPGUARD', 'TP20', 'BEXIT', 'SIG055', 'SCOUT'];
-  var COLOR = { ADD15: '--k1', EXIT075: '--k2', FUND: '--k3', IDLE_USDT: '--k4', UPBIT: '--k5', COMBO: '--k6', NOUZ: '--k7', EVT: '--k8', EVT_SLOT: '--k9', TOPUP: '--k10', TOPUP_BETTER: '--k11', EXIT100: '--k12', TAILWIND: '--k13', LEGTRAIL: '--k14', LEGTRAIL2: '--k15', EDGE25: '--k17', SCOUT: '--k16', ROBUST: '--k18', SPIKE25: '--k19', TOPGUARD: '--k20', BEXIT: '--k21', TP20: '--k22', SIG055: '--k23' };
+  var ORDER = ['BASE', 'ADD15', 'EXIT075', 'FUND', 'IDLE_USDT', 'UPBIT', 'COMBO', 'NOUZ', 'EVT', 'EVT_SLOT', 'TOPUP', 'TOPUP_BETTER', 'EXIT100', 'TAILWIND', 'LEGTRAIL', 'LEGTRAIL2', 'EDGE25', 'ROBUST', 'SPIKE25', 'TOPGUARD', 'TP20', 'BEXIT', 'FLOOR10', 'ANCHOR', 'DOWNSWAP', 'SPECIAL', 'SPECIAL2', 'SIG055', 'SCOUT'];
+  var COLOR = { ADD15: '--k1', EXIT075: '--k2', FUND: '--k3', IDLE_USDT: '--k4', UPBIT: '--k5', COMBO: '--k6', NOUZ: '--k7', EVT: '--k8', EVT_SLOT: '--k9', TOPUP: '--k10', TOPUP_BETTER: '--k11', EXIT100: '--k12', TAILWIND: '--k13', LEGTRAIL: '--k14', LEGTRAIL2: '--k15', EDGE25: '--k17', SCOUT: '--k16', ROBUST: '--k18', SPIKE25: '--k19', TOPGUARD: '--k20', BEXIT: '--k21', TP20: '--k22', SIG055: '--k23', FLOOR10: '--k24', ANCHOR: '--k25', DOWNSWAP: '--k26', SPECIAL: '--k27', SPECIAL2: '--k28' };
   var VENUE = { bithumb: '빗썸', upbit: '업비트' };
   function mdd(vals){ var pk = -Infinity, m = 0; vals.forEach(function(v){ if (v > pk) pk = v; if (pk > 0) m = Math.min(m, v / pk - 1); }); return m; }
   function badge(j){
