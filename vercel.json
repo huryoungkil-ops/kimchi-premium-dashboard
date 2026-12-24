@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "ignoreCommand": "sh tools/vercel-ignore.sh",
-  "redirects": [{ "source": "/login/:path*", "destination": "/", "permanent": false }],
+  "redirects": [{ "source": "/login(/?)", "destination": "/", "permanent": false }],
   "git": {
     "deploymentEnabled": {
       "paper-*": false,
