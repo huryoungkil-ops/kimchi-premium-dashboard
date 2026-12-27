@@ -487,13 +487,13 @@
   .u-bt td.n, .u-bt th.n{ text-align:right; font-family:var(--font-mono); white-space:nowrap; }
 </style>
 <div class="tab-panel" id="tab-usdt">
-  <p class="paper-note">💵 <strong>USDT 웃돈 한 다리 · 실전</strong> — 2026-10-19부터 <strong>디지털엑스</strong>에서 원화 USDT 한 종목만 <strong>실제 돈으로</strong> 사고팝니다(원금 1,000만 원으로 시작 → <strong>10-30 증액, 상한 3,000만 원</strong>). 한국 거래소에서 USDT에 붙는 웃돈(공식 환율 대비)이 평소보다 많이 낮아지면 USDT를 사고, 평균 위로 돌아오면 원화로 팝니다. 코인 시세 방향과는 상관이 없고, USDT를 들고 있는 동안만 원·달러 환율 위험을 집니다.</p>
+  <p class="paper-note">💵 <strong>USDT 웃돈 한 다리 · 실전</strong> — 2026-10-19부터 <strong>디지털엑스</strong>에서 원화 USDT 한 종목만 <strong>실제 돈으로</strong> 사고팝니다(원금 1,000만 원으로 시작 → <strong>10-30 증액 · 12-27 2,000만 원 출금, 상한 3,000만 원</strong>). 한국 거래소에서 USDT에 붙는 웃돈(공식 환율 대비)이 평소보다 많이 낮아지면 USDT를 사고, 평균 위로 돌아오면 원화로 팝니다. 코인 시세 방향과는 상관이 없고, USDT를 들고 있는 동안만 원·달러 환율 위험을 집니다.</p>
   <p class="paper-status" id="u-status">불러오는 중…</p>
 
   <div class="u-banner wait" id="u-banner" role="status"><span class="u-dot" aria-hidden="true"></span><div><div class="u-title" id="u-title">상태를 불러오는 중…</div><div class="u-sub" id="u-sub">카페24 봇이 매시 정각 직후 올리는 값입니다.</div></div></div>
 
   <section class="tiles" aria-label="USDT 웃돈 실전 요약">
-    <div class="tile"><div class="label">투입 원금</div><div class="value">₩29,804,942</div><div class="sub" id="u-seed">10-19 1,000만 원 + 10-30 1,980만 원</div></div>
+    <div class="tile"><div class="label">투입 원금</div><div class="value" id="u-seed-v">—</div><div class="sub" id="u-seed">—</div></div>
     <div class="tile"><div class="label">평가액</div><div class="value" id="u-eq">—</div><div class="sub" id="u-eq-sub">—</div></div>
     <div class="tile"><div class="label">지금 들고 있는 것</div><div class="value" id="u-mode">—</div><div class="sub" id="u-mode-sub">—</div></div>
     <div class="tile"><div class="label">수익 구성</div><div class="value" id="u-mix">—</div><div class="sub" id="u-mix-sub">거래 + 예치금 이자</div></div>
@@ -646,7 +646,7 @@
   function render(d){
     var st = d.state || {}, L = st.last || {}, FLOWS = ((d.acct && d.acct.flows) || [{ at: '2026-10-19T10:39:04Z', krw: 10000000 }, { at: '2026-10-30T00:00:00Z', krw: 19804942 }]).map(function(f){
           // 원금 기록은 봇이 올린다 (acct.flows, 10-30~). 일일 장부 점은 07:46 KST 에 찍히므로 그 뒤 입금은 다음 날 점부터 들어간다.
-          return { at: f.at, krw: f.krw, day: new Date(Date.parse(f.at) + (9 * 60 - 466 + 1440) * 60e3).toISOString().slice(0, 10) }; });
+          return { at: f.at, krw: f.krw, interest: f.interest, day: new Date(Date.parse(f.at) + (9 * 60 - 466 + 1440) * 60e3).toISOString().slice(0, 10) }; });
     var seed = FLOWS.reduce(function(t, f){ return t + f.krw; }, 0);   // 상한(MAX_KRW)이 아니라 실제로 넣은 원금
     var age = (Date.now() - new Date(d.updatedAt).getTime()) / 60000;
     $('u-status').textContent = '봇 데이터 갱신 ' + kst(d.updatedAt) + ' KST (' + (age < 1 ? '방금' : Math.round(age) + '분 전') + ') · 매시 정각 직후 갱신' + (age > 75 ? ' · ⚠️ 한 시간 넘게 갱신이 없습니다' : '') + (d.live ? '' : ' · 실전 전환 준비 중 (모의 판단만)');
@@ -667,11 +667,12 @@
     $('u-sub').textContent = L.prem != null ? '지금 웃돈 ' + pp(L.prem) + ' · 매수선 ' + pp(L.buyLine) + ' · 매도선 ' + pp(L.sellLine) + (hold ? ' · 산 값 ' + Math.round(T.px).toLocaleString('ko-KR') + '원 (웃돈 ' + pp(T.prem) + ')' : ' · 매수선까지 ' + ((L.prem - L.buyLine) * 100).toFixed(2) + '%p') : '아직 판단 기록이 없습니다';
     // 타일
     $('u-eq').textContent = won(now); $('u-eq').className = 'value'; $('u-eq').title = real ? '디지털엑스 계좌 실제 잔고 ' + kst(B.at) + ' KST' : '원금 + 거래 손익 (계좌 잔고를 아직 못 받음)';
-    var twr = 1, base = 0, cut = 0;
+    var twr = 1, base = 0, cut = 0, got = 0;   // got = 앞 구간에서 이미 센 이자 (입출금 기록의 interest = 그때까지 쌓인 이자, 2026-12-27)
     FLOWS.forEach(function(f, i){ var nx = FLOWS[i + 1], end = nx ? Date.parse(nx.at) : Infinity;
-      var p = done.filter(function(x){ var o = Date.parse(x.out); return o >= cut && o < end; }).reduce(function(t, x){ return t + (x.pnl || 0); }, 0) + (nx ? 0 : unreal + other);
+      var p = done.filter(function(x){ var o = Date.parse(x.out); return o >= cut && o < end; }).reduce(function(t, x){ return t + (x.pnl || 0); }, 0) + (nx ? 0 : unreal);
+      var cum = nx ? (nx.interest != null ? nx.interest : got) : other; p += cum - got; got = cum;
       base += f.krw; twr *= 1 + p / base; base += p; cut = end; });
-    $('u-eq-sub').innerHTML = '<span class="' + cls(now - seed) + '">' + won(now - seed) + ' · 수익률 ' + pct(twr - 1) + '</span>' + ' <span title="증액 전후를 이어 붙인 시간가중 수익률 — 원금 대비로 나누면 증액 전 수익이 묽어진다">(시간가중)</span>' + (L.fx ? ' · $' + Math.round(now / L.fx).toLocaleString('en-US') : '');
+    $('u-eq-sub').innerHTML = '<span class="' + cls(now - seed) + '">' + won(now - seed) + ' · 수익률 ' + pct(twr - 1) + '</span>' + ' <span title="입출금 전후를 이어 붙인 시간가중 수익률 — 원금 대비로 나누면 입출금 때문에 수익률이 틀어진다">(시간가중)</span>' + (L.fx ? ' · $' + Math.round(now / L.fx).toLocaleString('en-US') : '');
     $('u-mode').textContent = hold ? 'USDT' : '원화';
     $('u-mode-sub').textContent = hold ? st.qty.toFixed(2) + '개 · 평가 손익 ' + won(unreal) + ' (' + pct(unreal / T.amt) + ')' : (st.pending === 'buy' ? '다음 정각 매수 예정' : '매수 신호 대기');
     var wins = done.filter(function(x){ return x.pnl > 0; }).length;
@@ -680,7 +681,8 @@
     $('u-mix').innerHTML = '<span class="' + cls(now - seed) + '">' + won(now - seed) + '</span>';
     $('u-mix-sub').textContent = '거래 ' + won(trade) + (interest != null ? ' + 예치금 이자 ' + won(interest) : '') +
       (A && A.rate && A.rate.rate != null ? ' · 이자 연율 ' + (A.rate.rate * 100).toFixed(2) + '% (' + Math.round(A.rate.days) + '일)' : ' · 이자 연율은 14일 쌓이면 표시');
-    $('u-seed').textContent = '10-19 1,000만 원 + 10-30 1,980만 원 · 상한 ' + won((d.rules || {}).MAX_KRW || 30000000);
+    $('u-seed-v').textContent = won(seed);
+    $('u-seed').textContent = FLOWS.map(function(f, i){ return (i ? (f.krw < 0 ? ' − ' : ' + ') : '') + kst(f.at).slice(0, 5) + ' ' + Math.floor(Math.abs(f.krw) / 1e4).toLocaleString('ko-KR') + '만 원' + (f.krw < 0 ? ' 출금' : ''); }).join('') + ' · 상한 ' + won((d.rules || {}).MAX_KRW || 30000000);
     // 지금 웃돈
     $('u-prem').textContent = pp(L.prem); $('u-prem-sub').textContent = 'USDT ' + (L.usdt ? Math.round(L.usdt).toLocaleString('ko-KR') + '원' : '—') + ' · 환율 ' + (L.fx ? L.fx.toFixed(1) : '—');
     $('u-buy').textContent = pp(L.buyLine); $('u-buy-sub').textContent = '14일 평균 ' + pp(L.ma) + ' − 2 × σ ' + pp(L.sd);

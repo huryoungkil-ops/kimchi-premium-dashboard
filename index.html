@@ -745,15 +745,16 @@
       var now = g.reduce(function(t, s){ return t + s.r.now; }, 0), seed = g.reduce(function(t, s){ return t + (s.r.seed || SEED); }, 0);
       if (!g.length) { $(px + '-now').textContent = '—'; $(px + '-now-sub').textContent = '데이터 없음'; return; }
       $(px + '-seed').textContent = usd(seed, 0);
-      if (px === 'lv') $(px + '-seed-sub').textContent = g.map(function(s){ return short(s) + ' ' + usd(s.r.seed || SEED, 0); }).join(' + ') + (list.some(function(s){ return s.noSum; }) ? ' (' + list.filter(function(s){ return s.noSum; }).map(short).join('·') + ' 실전은 실제 운영 확인 뒤 합산)' : '') + (g.some(function(s){ return s.key === 'usdt'; }) ? ' · USDT 웃돈은 ₩10,000,000을 지금 환율로 환산' : '');
+      if (px === 'lv') $(px + '-seed-sub').textContent = g.map(function(s){ return short(s) + ' ' + usd(s.r.seed || SEED, 0); }).join(' + ') + (list.some(function(s){ return s.noSum; }) ? ' (' + list.filter(function(s){ return s.noSum; }).map(short).join('·') + ' 실전은 실제 운영 확인 뒤 합산)' : '') + (g.some(function(s){ return s.key === 'usdt'; }) ? ' · USDT 웃돈은 넣은 원금 ₩' + Math.round(g.filter(function(s){ return s.key === 'usdt'; })[0].r.seedKrw).toLocaleString('ko-KR') + '을 지금 환율로 환산' : '');
       else $(px + '-seed-sub').textContent = g.length + '개 장부 시드 합계';
       $(px + '-now').textContent = usd(now);
       $(px + '-now-sub').textContent = g.length + '개 합계' + (miss ? ' · ' + miss + '개 데이터 없음' : '');
       $(px + '-pnl').textContent = usd(now - seed); $(px + '-pnl').className = 'value ' + cls(now - seed);
       $(px + '-pct').innerHTML = '<span class="' + cls(now - seed) + '">' + pct(now / seed - 1) + '</span> · 시드 ' + usd(seed, 0) + ' 대비';
-      var best = g.slice().sort(function(a, b){ return b.r.now / (b.r.seed || SEED) - a.r.now / (a.r.seed || SEED); })[0];
+      var retOf = function(s){ return s.r.ret != null ? s.r.ret : s.r.now / (s.r.seed || SEED) - 1; };   // 입출금이 있는 장부는 시간가중 (2026-12-27)
+      var best = g.slice().sort(function(a, b){ return retOf(b) - retOf(a); })[0];
       $(px + '-best').textContent = best.emoji + ' ' + short(best);
-      $(px + '-best-sub').innerHTML = '<span class="' + cls(best.r.now - (best.r.seed || SEED)) + '">' + pct(best.r.now / (best.r.seed || SEED) - 1) + '</span>';
+      $(px + '-best-sub').innerHTML = '<span class="' + cls(best.r.now - (best.r.seed || SEED)) + '">' + pct(retOf(best)) + '</span>';
     }
     sum(LIVE, 'lv'); sum(PAPER, 'pp');
 
@@ -771,7 +772,7 @@
     function card(s){
       var h = hs[s.key], mode = s.live ? 'live' : 'paper', href = s.href || '/' + s.key;
       if (!s.r) return '<a class="card-s ' + mode + '" href="' + href + '"><div class="top"><span class="nm">' + s.emoji + ' ' + esc(s.name) + modeBadge(s) + '</span><span class="ex">' + esc(s.ex) + '</span></div><div>데이터를 불러오지 못했습니다 (' + esc(s.err) + ')</div><span class="go">상세 페이지 →</span></a>';
-      var r = s.r, seed = r.seed || SEED, ret = r.now / seed - 1, dd = mdd(r.series);
+      var r = s.r, seed = r.seed || SEED, ret = r.ret != null ? r.ret : r.now / seed - 1, dd = mdd(r.series);
       return '<a class="card-s ' + mode + '" href="' + href + '">' +
         '<div class="top"><span class="nm">' + s.emoji + ' ' + esc(s.name) + modeBadge(s) + '</span><span class="ex">' + esc(s.ex) + '</span></div>' +
         '<div class="eq">' + usd(r.now) + '</div>' +
@@ -787,7 +788,7 @@
     function row(s){
       var h = hs[s.key], mode = s.live ? 'live' : 'paper', href = s.href || '/' + s.key;
       if (!s.r) return '<tr class="' + mode + '"><td>' + s.emoji + ' <a href="' + href + '">' + esc(s.name) + '</a>' + modeBadge(s) + '</td><td>' + esc(s.ex) + '</td><td colspan="8">데이터 없음</td></tr>';
-      var r = s.r, seed = r.seed || SEED, ret = r.now / seed - 1;
+      var r = s.r, seed = r.seed || SEED, ret = r.ret != null ? r.ret : r.now / seed - 1;
       return '<tr class="' + mode + '"><td>' + s.emoji + ' <a href="' + href + '">' + esc(s.name) + '</a>' + modeBadge(s) + '</td><td>' + esc(s.ex) + '</td><td>' + (r.start ? kst(r.start).slice(0, 5) : '—') + '</td><td class="num">' + usd(r.now) + '</td><td class="num ' + cls(ret) + '">' + pct(ret) + '</td><td class="num">' + ddTxt(mdd(r.series)) + '</td><td class="num">' + (r.open == null ? '—' : r.open) + '</td><td class="num">' + r.closed + '</td><td class="num">' + (r.closed && !r.noWinRate ? (r.wins / r.closed * 100).toFixed(0) + '%' : '—') + '</td><td><span class="dot ' + h.cls + '"></span>' + h.txt + '</td></tr>';
     }
     $('h-table').innerHTML = '<tr class="grp live"><th colspan="10">● 실전 운영 (실제 돈)</th></tr>' + LIVE.map(row).join('') +
