@@ -535,7 +535,7 @@
     <div class="zone-head"><h2 id="z-live-h">실전 운영</h2><span class="lp-badge live"><i class="lp-dot"></i>실전 · 실제 돈</span></div>
     <p class="section-sub">실제 자금으로 거래하는 전략만 따로 합산합니다. 김치프리미엄 — 2026-10-15부터 빗썸 × Binance, 롱숏 모멘텀+캐리 — 2026-10-18 23:44 KST부터 Binance futures02, USDT 웃돈 — 2026-10-19부터 디지털엑스 원화 USDT(상한 3,000만 원 · 10-30 증액).</p>
     <div class="tiles" aria-label="실전 합계">
-      <div class="tile"><div class="label">실전 시드</div><div class="value" id="lv-seed">$24,156</div><div class="sub" id="lv-seed-sub">김치프리미엄 $20,156 + 롱숏 $4,000 + USDT 웃돈 ₩29,804,942</div></div>
+      <div class="tile"><div class="label">실전 시드</div><div class="value" id="lv-seed">—</div><div class="sub" id="lv-seed-sub">—</div></div>
       <div class="tile"><div class="label">실전 현재 잔액</div><div class="value" id="lv-now">—</div><div class="sub" id="lv-now-sub">—</div></div>
       <div class="tile"><div class="label">실전 손익</div><div class="value" id="lv-pnl">—</div><div class="sub" id="lv-pct">—</div></div>
       <div class="tile"><div class="label">실전 중 가장 좋은 전략</div><div class="value best" id="lv-best">—</div><div class="sub" id="lv-best-sub">—</div></div>
@@ -721,15 +721,16 @@
   // 전략 정의·기간별 수익률은 상세 페이지와 같이 쓰는 /lib/lab-strats.js 로 옮김 (2026-10-31)
   var eqRows = LAB.eqRows, periodRets = LAB.periodRets, retsHtml = LAB.retsHtml, S = LAB.S;
 
-  var cfgSeed = null;   // 김프 실전 시드: ledger/config.json (봇과 같은 값)
+  var cfgSeed = null, kimCfg = null;   // 김프 실전 시드: ledger/config.json (봇과 같은 값)
   var jobs = S.map(function(s){ return get(s.file).then(function(d){ s.r = s.parse(d); if (s.rows && !s.r.rows) { try { s.r.rows = s.rows(d); } catch (e) {} } }).catch(function(e){ s.err = e.message; }); });
   var FX = null, fxErr = null;   // 환율 감시기 (live-fx/fx.json, 2026-10-19) — 카드·합계에는 넣지 않고 봇 상태와 패널에만
   jobs.push(get('live-fx/fx.json').then(function(d){ FX = d; }).catch(function(e){ fxErr = e.message; }));
-  jobs.push(fetch('/ledger/config.json', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(c){ if (c && c.seedUsd) cfgSeed = Number(c.seedUsd); }).catch(function(){}));
+  jobs.push(fetch('/ledger/config.json', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(c){ kimCfg = c; if (c && c.seedUsd) cfgSeed = Number(c.seedUsd); }).catch(function(){}));
   Promise.all(jobs).then(function(){
     var lsl = S.filter(function(x){ return x.key === 'lslive'; })[0];
     var kim = S.filter(function(x){ return x.key === 'kimchi'; })[0];
     if (kim && kim.r && !kim.r.seedFromBot && cfgSeed) kim.r.seed = cfgSeed;
+    if (kim && kim.r) LAB.kimchiFlows(kim.r, kimCfg);   // 외부 입출금을 원금에, 수익률은 시간가중 (2026-12-28)
     var lsLive = !!(lsl && lsl.r && lsl.r.mode === 'live');
     // 롱숏 실전이 아직 모의 주문이면 카드는 실전 칸에 두되 실전 합계에서는 뺀다
     if (lsl && lsl.r && !lsLive && !lsl.r.paperLs) { lsl.name = '롱숏 모멘텀+캐리 · 실전 (모의 주문 중)'; lsl.noSum = true; }   // 11-28 실전 종료 뒤엔 가상 장부(paperLs)라 가상 칸·합계 제외는 live 표시로 정해진다

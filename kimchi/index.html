@@ -555,8 +555,8 @@
 
   <section class="tiles" aria-label="현재 요약">
     <div class="tile">
-      <div class="label">실전 시드</div>
-      <div class="value">$20,156</div>
+      <div class="label">넣은 원금</div>
+      <div class="value" id="k-principal" title="시작 $20,156 + 그 뒤 외부 입금">$28,853</div>
       <div class="sub">1회 투입 10% · <!--STAT_OPEN-->보유 0 / 최대 4<!--/STAT_OPEN--></div>
     </div>
     <div class="tile">
@@ -567,7 +567,7 @@
     <div class="tile">
       <div class="label">누적 손익</div>
       <div class="value"><!--STAT_PNL_VALUE-->+$19.23<!--/STAT_PNL_VALUE--></div>
-      <div class="sub"><!--STAT_PNL_SUB-->원금 대비 +0.19%<!--/STAT_PNL_SUB--></div>
+      <div class="sub" id="k-pnl-sub"><!--STAT_PNL_SUB-->원금 대비 +0.19%<!--/STAT_PNL_SUB--></div>
     </div>
     <div class="tile">
       <div class="label">감시 코인</div>
@@ -1048,7 +1048,7 @@
     replaceBetween('STAT_TRADES', [text(s.closed + '건')]);
     replaceBetween('STAT_TRADES_SUB', [text('승 ' + s.wins + ' · 승률 ' + (s.closed ? (s.wins / s.closed * 100).toFixed(1) : '0.0') + '%')]);
     replaceBetween('STAT_PNL_VALUE', [text((s.pnl >= 0 ? '+$' : '-$') + Math.abs(s.pnl).toFixed(2))]);
-    replaceBetween('STAT_PNL_SUB', [text('원금 대비 ' + (s.pnl >= 0 ? '+' : '') + (s.pnl / 100).toFixed(2) + '%')]);
+    replaceBetween('STAT_PNL_SUB', [text('청산된 거래 합계')]);
     replaceBetween('STAT_COINCOUNT', [text(s.coinCount + '개')]);
     replaceBetween('STAT_UNIVERSE', [text(s.scanned + '종목 스캔 · 거래 대상 ' + s.tradable)]);
     if (d.lastCycle) {
@@ -1736,14 +1736,14 @@ var coins = [
     var r = KimchiLedger.compute(s.cfg, s.trades, s.backfill, { fx: s.fx, live: liveMap });
     var seg = s.cfg.segment;
     var base = KimchiLedger.compute(s.cfg, s.trades, s.backfill, { fx: seg.fx, asOf: seg.from });
-    var segDelta = r.total - base.total;
+    var segDelta = (r.total - base.total) - (r.capital - base.capital);   // 외부 입출금은 수익이 아니다 (2026-12-28)
 
     $('lg-total').textContent = usd(r.total);
     var d = $('lg-delta');
     d.textContent = usd(r.pnl, true) + ' (' + (r.pnlPct >= 0 ? '+' : '−') + Math.abs(r.pnlPct).toFixed(2) + '%)';
     tone(d, r.pnl);
     $('lg-parts').innerHTML =
-      '시드 ' + usd(s.cfg.seedUsd) + ' 대비 · 전략 손익 <b class="' + cls(r.strategyUsd) + '">' + usd(r.strategyUsd, true) + '</b>' +
+      '넣은 원금 ' + usd(r.capital) + ' 대비 (시작 ' + usd(s.cfg.seedUsd) + ' + 외부 입출금 ' + usd(r.capital - s.cfg.seedUsd, true) + ') · 전략 손익 <b class="' + cls(r.strategyUsd) + '">' + usd(r.strategyUsd, true) + '</b>' +
       ' · 환율 효과 <b class="' + cls(r.fxEffectUsd) + '">' + usd(r.fxEffectUsd, true) + '</b>' +
       ' · <span title="' + kst(seg.from) + ' 기준 ' + usd(base.total) + '">' + seg.label + ' <b class="' + cls(segDelta) + '">' + usd(segDelta, true) + '</b></span>';
 
@@ -1782,7 +1782,7 @@ var coins = [
     var last = t.length ? t[t.length - 1] : null;
     $('lg-note').innerHTML =
       '환율 <b>' + s.fx.toFixed(2) + '</b>원/$ (' + (s.liveAt ? '지금 값 ' + kst(s.liveAt) : '기준 ' + s.fxAt) + ') · 청산 ' + r.closedCount + '건 반영 · 거래 기록은 매시간 백업본 기준입니다. ' +
-      (last ? '마지막 리밸런싱 ' + kst(last.time) + ' (' + usd(Number(last.usd)) + ', ' + (last.from === 'korbit' ? '빗썸→Binance' : 'Binance→빗썸') + '). '
+      (last ? (last.from === 'out' ? '마지막 외부 입금 ' : last.to === 'out' ? '마지막 외부 출금 ' : '마지막 리밸런싱 ') + kst(last.time) + ' (' + usd(Number(last.usd)) + ', ' + (last.from === 'out' ? (last.to === 'korbit' ? '빗썸으로' : 'Binance로') : last.to === 'out' ? (last.from === 'korbit' ? '빗썸에서' : 'Binance에서') : last.from === 'korbit' ? '빗썸→Binance' : 'Binance→빗썸') + '). '
             : '아직 리밸런싱 이력이 없습니다. ') +
       '<br>빗썸 잔고는 원화로 들고 있어서 달러 환산액이 환율에 따라 움직입니다 — 그 몫이 «환율 효과»입니다. ' +
       '«전략 손익»은 거래마다 두 다리를 따로 재서 더한 값으로, 코인을 q개 사고 같은 q개를 판 실제 포지션 기준입니다. ' +
@@ -2073,6 +2073,14 @@ var coins = [
 })();
 </script>
 <script src="https://visits.180-70-116-114.sslip.io/v.js\" data-site="coin-lab" defer></script><script src="/lib/lab-strats.js"></script><script src="/kimchi/live-watch.js" defer></script>
-<script>LAB.mount('kimchi');</script>
+<script>
+document.addEventListener('kimchi:flows', function(ev){   // 원금·수익률 칸 — 외부 입출금 반영, 시간가중 (2026-12-28)
+  var r = ev.detail; if (!r || !r.flowed) return;
+  var p = document.getElementById('k-principal'), n = document.getElementById('k-pnl-sub');
+  if (p) p.textContent = '$' + Math.round(r.seed).toLocaleString('en-US');
+  if (n) n.textContent = '청산된 거래 합계 · 수익률 ' + (r.retRealized >= 0 ? '+' : '−') + Math.abs(r.retRealized * 100).toFixed(2) + '%';
+});
+LAB.mount('kimchi');
+</script>
 <script>window.LAB_SEARCH_HINT='전략·페이지·보고서 찾기 — 예: 김프, 펀딩, 터틀, 루나, 롱숏';</script><script src="/lib/lab-search.js" defer></script></body>
 </html>
