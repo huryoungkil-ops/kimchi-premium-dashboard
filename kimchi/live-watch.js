@@ -184,7 +184,7 @@
   function exBoard(d) {
     var o = d.usdt.ovr, ex = d.candidates.filter(function (c) { return c.exception; });
     if (ex.length) return '<span>' + ex.map(function (c) { return exName(c) + ' <b>' + esc(c.coin) + '</b>'; }).join(' ') + '</span>';
-    return o ? '<span>⚡ 예외 종목 없음' + (o.near ? ' (최고 ' + esc(o.near.coin) + ' <b>' + o.near.z.toFixed(1) + '</b>/' + o.z + 'σ)' : '') + '</span>' : '';
+    return o ? '<span>⚡ 예외 종목 없음' + (o.near ? ' (최고 ' + esc(o.near.coin) + ' <b>' + o.near.z.toFixed(1) + '</b>/' + o.z + 'σ' + (o.near.z >= o.z ? ' — 평소 신호 조건 미달' : '') + ')' : '') + '</span>' : '';
   }
 
   function card(c, i, p, d, bench) {
