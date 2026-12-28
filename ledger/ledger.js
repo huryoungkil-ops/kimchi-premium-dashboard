@@ -117,6 +117,9 @@
                   okxUnrealUsd: unreal, priced: !!(bid && fp) });
     });
 
+    // 실제 잔고 보정 (2026-12-28): 펀딩비·되판 주문 등 거래 기록에 없는 돈. 봇 scripts/ledger-adj.js 가 매시 잰 값, 지금 시점 계산에만 쓴다
+    var adj = opts.adj && !opts.asOf ? opts.adj : null, costUsd = 0;
+    if (adj) { k.cashKrw += Number(adj.domKrw) || 0; o.cashUsd += Number(adj.fgnUsd) || 0; costUsd = (Number(adj.domKrw) || 0) / fx + (Number(adj.fgnUsd) || 0); }
     var korbitUsd = (k.cashKrw + k.holdKrw) / fx;
     var okxUsd = o.cashUsd + o.unrealUsd;
     var total = korbitUsd + okxUsd;
@@ -132,7 +135,8 @@
       pnl: total - capital,
       pnlPct: (total / capital - 1) * 100, capital: capital,
       strategyUsd: strategyUsd + unrealStrategy,
-      fxEffectUsd: total - capital - strategyUsd - unrealStrategy,
+      costUsd: costUsd,
+      fxEffectUsd: total - capital - strategyUsd - unrealStrategy - costUsd,
       // 50:50으로 맞추려면: 양수면 코빗→OKX, 음수면 OKX→코빗
       rebalanceUsd: korbitUsd - target,
       closedCount: closedCount, wins: wins, open: open, missing: missing

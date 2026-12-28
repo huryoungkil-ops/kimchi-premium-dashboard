@@ -566,7 +566,7 @@
     </div>
     <div class="tile">
       <div class="label">누적 손익</div>
-      <div class="value"><!--STAT_PNL_VALUE-->+$19.23<!--/STAT_PNL_VALUE--></div>
+      <div class="value" id="k-pnl"><!--STAT_PNL_VALUE-->+$19.23<!--/STAT_PNL_VALUE--></div>
       <div class="sub" id="k-pnl-sub"><!--STAT_PNL_SUB-->원금 대비 +0.19%<!--/STAT_PNL_SUB--></div>
     </div>
     <div class="tile">
@@ -1733,7 +1733,7 @@ var coins = [
       liveMap = {};
       s.live.positions.forEach(function(p){ if (p.bid && p.foreignPrice) liveMap[p.coin] = { bid: p.bid, foreignPrice: p.foreignPrice }; });
     }
-    var r = KimchiLedger.compute(s.cfg, s.trades, s.backfill, { fx: s.fx, live: liveMap });
+    var r = KimchiLedger.compute(s.cfg, s.trades, s.backfill, { fx: s.fx, live: liveMap, adj: s.adj });
     var seg = s.cfg.segment;
     var base = KimchiLedger.compute(s.cfg, s.trades, s.backfill, { fx: seg.fx, asOf: seg.from });
     var segDelta = (r.total - base.total) - (r.capital - base.capital);   // 외부 입출금은 수익이 아니다 (2026-12-28)
@@ -1744,6 +1744,7 @@ var coins = [
     tone(d, r.pnl);
     $('lg-parts').innerHTML =
       '넣은 원금 ' + usd(r.capital) + ' 대비 (시작 ' + usd(s.cfg.seedUsd) + ' + 외부 입출금 ' + usd(r.capital - s.cfg.seedUsd, true) + ') · 전략 손익 <b class="' + cls(r.strategyUsd) + '">' + usd(r.strategyUsd, true) + '</b>' +
+      (r.costUsd ? ' · <span title="펀딩비, 숏이 거절돼 빗썸에서 되판 손실, 수수료 차이">거래 외 비용 <b class="' + cls(r.costUsd) + '">' + usd(r.costUsd, true) + '</b></span>' : '') +
       ' · 환율 효과 <b class="' + cls(r.fxEffectUsd) + '">' + usd(r.fxEffectUsd, true) + '</b>' +
       ' · <span title="' + kst(seg.from) + ' 기준 ' + usd(base.total) + '">' + seg.label + ' <b class="' + cls(segDelta) + '">' + usd(segDelta, true) + '</b></span>';
 
@@ -1798,7 +1799,7 @@ var coins = [
   Promise.all([
     getJSON('/ledger/config.json' + bust),
     getJSON('/ledger/backfill.json' + bust),
-    window.__kimchiData.then(function(d){ return d.trades; }), // 카페24 김프 봇 (paper-kimchi/kimchi.json)
+    window.__kimchiData.then(function(d){ state.adj = d.ledgerAdj || null; return d.trades; }), // 카페24 김프 봇 (paper-kimchi/kimchi.json)
     getJSON('https://open.er-api.com/v6/latest/USD').catch(function(){ return null; })
   ]).then(function(res){
     state.cfg = res[0]; state.backfill = res[1]; state.trades = res[2];
@@ -2078,7 +2079,10 @@ document.addEventListener('kimchi:flows', function(ev){   // 원금·수익률 �
   var r = ev.detail; if (!r || !r.flowed) return;
   var p = document.getElementById('k-principal'), n = document.getElementById('k-pnl-sub');
   if (p) p.textContent = '$' + Math.round(r.seed).toLocaleString('en-US');
-  if (n) n.textContent = '청산된 거래 합계 · 수익률 ' + (r.retRealized >= 0 ? '+' : '−') + Math.abs(r.retRealized * 100).toFixed(2) + '%';
+  var v = document.getElementById('k-pnl'), m = function(x){ return (x >= 0 ? '+$' : '−$') + Math.abs(x).toFixed(2); };
+  if (r.actual && v) v.textContent = m(r.pnl);
+  if (n) n.textContent = r.actual ? '실제 잔고 기준 · 수익률 ' + (r.ret >= 0 ? '+' : '−') + Math.abs(r.ret * 100).toFixed(2) + '% · 거래만 보면 ' + m(r.realized)
+    : '청산된 거래 합계 · 수익률 ' + (r.retRealized >= 0 ? '+' : '−') + Math.abs(r.retRealized * 100).toFixed(2) + '%';
 });
 LAB.mount('kimchi');
 </script>
