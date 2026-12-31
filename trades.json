@@ -48,7 +48,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": null,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 0
  },
  {
   "id": 2,
@@ -69,7 +70,7 @@
   "exitPrice": 14.990272154043556,
   "grossProfit": -4.54,
   "feeExit": 1.87,
-  "netProfit": -8.23,
+  "netProfit": -7.5,
   "exitFx": 1334.892169,
   "exitForeignPrice": 0.0112226,
   "korbitPnl": 54.13,
@@ -99,7 +100,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": null,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 0.73
  },
  {
   "id": 3,
@@ -120,7 +122,7 @@
   "exitPrice": 8.771149423407243,
   "grossProfit": 8.4,
   "feeExit": 1.648,
-  "netProfit": 4.94,
+  "netProfit": 5.73,
   "exitFx": 1334.892169,
   "exitForeignPrice": 0.0064895,
   "korbitPnl": -176.34,
@@ -150,7 +152,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": null,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 0.79
  },
  {
   "id": 4,
@@ -171,7 +174,7 @@
   "exitPrice": 7.8902305572769595,
   "grossProfit": 6.92,
   "feeExit": 1.954,
-  "netProfit": 3.15,
+  "netProfit": 4.8,
   "exitFx": 1324.88,
   "exitForeignPrice": 0.0059594,
   "korbitPnl": 153.28,
@@ -201,7 +204,8 @@
   "origKorbitQty": 150748,
   "entryNote": null,
   "budgetCapped": null,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 1.65
  },
  {
   "id": 5,
@@ -222,7 +226,7 @@
   "exitPrice": 57.9159875980547,
   "grossProfit": 10.09,
   "feeExit": 0.6207,
-  "netProfit": 8.81,
+  "netProfit": 9.1,
   "exitFx": 1325.958,
   "exitForeignPrice": 0.043461,
   "korbitPnl": -41.24,
@@ -252,7 +256,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": null,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 0.29
  },
  {
   "id": 6,
@@ -303,7 +308,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": null,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 0
  },
  {
   "id": 7,
@@ -324,7 +330,7 @@
   "exitPrice": 54.18,
   "grossProfit": 34.76,
   "feeExit": 1.7552,
-  "netProfit": 31.17,
+  "netProfit": 31.45,
   "exitFx": 1322.067,
   "exitForeignPrice": 0.0406006,
   "korbitPnl": -72.36,
@@ -354,7 +360,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": null,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 0.28
  },
  {
   "id": 8,
@@ -375,7 +382,7 @@
   "exitPrice": 29.320000000000004,
   "grossProfit": 38.44,
   "feeExit": 1.8065,
-  "netProfit": 34.79,
+  "netProfit": 28.63,
   "exitFx": 1323.08,
   "exitForeignPrice": 0.0220592,
   "korbitPnl": -19.9,
@@ -405,7 +412,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": null,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": -6.16
  },
  {
   "id": 9,
@@ -426,7 +434,7 @@
   "exitPrice": 57.96,
   "grossProfit": 14.04,
   "feeExit": 0.9182,
-  "netProfit": 12.08,
+  "netProfit": 12.44,
   "exitFx": 1324.055,
   "exitForeignPrice": 0.0434054,
   "korbitPnl": -125.13,
@@ -456,7 +464,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": null,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 0.36
  },
  {
   "id": 10,
@@ -477,7 +486,7 @@
   "exitPrice": 140.27946899162134,
   "grossProfit": -5.62,
   "feeExit": 1.7922,
-  "netProfit": -9.29,
+  "netProfit": 5.27,
   "exitFx": 1333.555,
   "exitForeignPrice": 0.1108643,
   "korbitPnl": -92.63,
@@ -507,7 +516,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": null,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 14.56
  },
  {
   "id": 11,
@@ -528,7 +538,7 @@
   "exitPrice": 13.450150345505868,
   "grossProfit": 44.82,
   "feeExit": 1.1144,
-  "netProfit": 42.31,
+  "netProfit": 43.53,
   "exitFx": 1338.38,
   "exitForeignPrice": 0.0100386,
   "korbitPnl": -278.18,
@@ -558,7 +568,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": null,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 1.22
  },
  {
   "id": 12,
@@ -609,7 +620,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": null,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 0
  },
  {
   "id": 13,
@@ -630,7 +642,7 @@
   "exitPrice": 6.376343413067095,
   "grossProfit": 2.05,
   "feeExit": 1.3546,
-  "netProfit": -0.9,
+  "netProfit": 4.4,
   "exitFx": 1333.575,
   "exitForeignPrice": 0.004781,
   "korbitPnl": -260.68,
@@ -660,7 +672,8 @@
   "origKorbitQty": 92079,
   "entryNote": null,
   "budgetCapped": null,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 5.3
  },
  {
   "id": 14,
@@ -711,7 +724,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": null,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 0
  },
  {
   "id": 15,
@@ -762,7 +776,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": null,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 0
  },
  {
   "id": 16,
@@ -783,7 +798,7 @@
   "exitPrice": 243,
   "grossProfit": 44.52,
   "feeExit": 1.413,
-  "netProfit": 41.27,
+  "netProfit": 9.12,
   "exitFx": 1337.88,
   "exitForeignPrice": 0.17986930675411342,
   "korbitPnl": -441.73,
@@ -813,7 +828,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": null,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": -32.15
  },
  {
   "id": 17,
@@ -834,7 +850,7 @@
   "exitPrice": 9558.816633663366,
   "grossProfit": -8.14,
   "feeExit": 1.9635,
-  "netProfit": -12.09,
+  "netProfit": -11.87,
   "exitFx": 1333.28,
   "exitForeignPrice": 7.2249,
   "korbitPnl": -32.41,
@@ -864,7 +880,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": null,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 0.22
  },
  {
   "id": 18,
@@ -885,7 +902,7 @@
   "exitPrice": 63.16868466314561,
   "grossProfit": 27.33,
   "feeExit": 2.0349,
-  "netProfit": 23.31,
+  "netProfit": 27.14,
   "exitFx": 1334.6,
   "exitForeignPrice": 0.04692991166114549,
   "korbitPnl": 70.92,
@@ -915,7 +932,8 @@
   "origKorbitQty": 42520,
   "entryNote": null,
   "budgetCapped": null,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 3.83
  },
  {
   "id": 19,
@@ -936,7 +954,7 @@
   "exitPrice": 332,
   "grossProfit": 44.15,
   "feeExit": 1.7657,
-  "netProfit": 40.26,
+  "netProfit": 36.22,
   "exitFx": 1333.575,
   "exitForeignPrice": 0.246822,
   "korbitPnl": -372.65,
@@ -966,7 +984,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": null,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": -4.04
  },
  {
   "id": 20,
@@ -987,7 +1006,7 @@
   "exitPrice": 1831.1395433373739,
   "grossProfit": 16.6,
   "feeExit": 0.5573,
-  "netProfit": 15.41,
+  "netProfit": 15.43,
   "exitFx": 1363.272,
   "exitForeignPrice": 1.338,
   "korbitPnl": -73.49,
@@ -1017,7 +1036,8 @@
   "origKorbitQty": null,
   "entryNote": "FIRST_EDGE",
   "budgetCapped": null,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 0.02
  },
  {
   "id": 21,
@@ -1038,7 +1058,7 @@
   "exitPrice": 98.15268304169113,
   "grossProfit": 94.55,
   "feeExit": 1.8859,
-  "netProfit": 90.5,
+  "netProfit": 99.77,
   "exitFx": 1359.98,
   "exitForeignPrice": 0.0725424,
   "korbitPnl": -252.2,
@@ -1068,7 +1088,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": null,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 9.27
  },
  {
   "id": 22,
@@ -1089,7 +1110,7 @@
   "exitPrice": 327,
   "grossProfit": 51.08,
   "feeExit": 2.3826,
-  "netProfit": 46.58,
+  "netProfit": 46.83,
   "exitFx": 1357.12,
   "exitForeignPrice": 0.2402119,
   "korbitPnl": 316.28,
@@ -1119,7 +1140,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": null,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 0.25
  },
  {
   "id": 23,
@@ -1140,7 +1162,7 @@
   "exitPrice": 841,
   "grossProfit": 36.58,
   "feeExit": 2.034,
-  "netProfit": 32.42,
+  "netProfit": 34.07,
   "exitFx": 1363.069,
   "exitForeignPrice": 0.62234028,
   "korbitPnl": -79.33,
@@ -1170,7 +1192,8 @@
   "origKorbitQty": 2994.4,
   "entryNote": null,
   "budgetCapped": null,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 1.65
  },
  {
   "id": 24,
@@ -1191,7 +1214,7 @@
   "exitPrice": 2984000.0176353278,
   "grossProfit": 18.1,
   "feeExit": 2.069,
-  "netProfit": 13.93,
+  "netProfit": 15.01,
   "exitFx": 1364.181,
   "exitForeignPrice": 2179.79,
   "korbitPnl": -23.16,
@@ -1221,7 +1244,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": null,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 1.08
  },
  {
   "id": 25,
@@ -1242,7 +1266,7 @@
   "exitPrice": 74.3,
   "grossProfit": -3.66,
   "feeExit": 1.2545,
-  "netProfit": -6.27,
+  "netProfit": -6.01,
   "exitFx": 1333.792,
   "exitForeignPrice": 0.0554537,
   "korbitPnl": -113,
@@ -1272,7 +1296,8 @@
   "origKorbitQty": 9281,
   "entryNote": "FIRST_EDGE",
   "budgetCapped": null,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 0.26
  },
  {
   "id": 26,
@@ -1293,7 +1318,7 @@
   "exitPrice": 43.10702865271129,
   "grossProfit": 3.13,
   "feeExit": 2.3108,
-  "netProfit": -1.46,
+  "netProfit": -0.67,
   "exitFx": 1336.74,
   "exitForeignPrice": 0.03193533,
   "korbitPnl": 35.71,
@@ -1323,7 +1348,8 @@
   "origKorbitQty": 61057.8,
   "entryNote": null,
   "budgetCapped": null,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 0.79
  },
  {
   "id": 27,
@@ -1344,7 +1370,7 @@
   "exitPrice": 6448.397833575,
   "grossProfit": 15.12,
   "feeExit": 2.2345,
-  "netProfit": 10.61,
+  "netProfit": 11.57,
   "exitFx": 1342.98,
   "exitForeignPrice": 4.753,
   "korbitPnl": -37.4,
@@ -1374,7 +1400,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": null,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 0.96
  },
  {
   "id": 28,
@@ -1395,7 +1422,7 @@
   "exitPrice": 36.1684009050005,
   "grossProfit": 7.68,
   "feeExit": 1.9061,
-  "netProfit": 3.58,
+  "netProfit": 5.74,
   "exitFx": 1335.34,
   "exitForeignPrice": 0.0266912,
   "korbitPnl": -316.04,
@@ -1425,7 +1452,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": null,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 2.16
  },
  {
   "id": 29,
@@ -1446,7 +1474,7 @@
   "exitPrice": 72.16908502606508,
   "grossProfit": -1.49,
   "feeExit": 2.1431,
-  "netProfit": -5.81,
+  "netProfit": -7.51,
   "exitFx": 1335.34,
   "exitForeignPrice": 0.053075136616933305,
   "korbitPnl": -38.65,
@@ -1476,7 +1504,8 @@
   "origKorbitQty": 23219,
   "entryNote": null,
   "budgetCapped": null,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": -1.7
  },
  {
   "id": 30,
@@ -1497,7 +1526,7 @@
   "exitPrice": 487.99999999999994,
   "grossProfit": -2.99,
   "feeExit": 0.3067,
-  "netProfit": -3.68,
+  "netProfit": -9.33,
   "exitFx": 1333.792,
   "exitForeignPrice": 0.36278231270706424,
   "korbitPnl": -88.25,
@@ -1527,7 +1556,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": 1,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": -5.65
  },
  {
   "id": 31,
@@ -1548,7 +1578,7 @@
   "exitPrice": 25.12176962985473,
   "grossProfit": 0.38,
   "feeExit": 0.1139,
-  "netProfit": 0.15,
+  "netProfit": 0.27,
   "exitFx": 1333.792,
   "exitForeignPrice": 0.01871,
   "korbitPnl": -1.31,
@@ -1578,7 +1608,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": 1,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 0.12
  },
  {
   "id": 32,
@@ -1599,7 +1630,7 @@
   "exitPrice": 246800,
   "grossProfit": 7.1,
   "feeExit": 1.9506,
-  "netProfit": 3.2,
+  "netProfit": 4.07,
   "exitFx": 1333.792,
   "exitForeignPrice": 182.73,
   "korbitPnl": -4.65,
@@ -1629,7 +1660,8 @@
   "origKorbitQty": 11.143,
   "entryNote": null,
   "budgetCapped": 1,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 0.87
  },
  {
   "id": 33,
@@ -1650,7 +1682,7 @@
   "exitPrice": 31.834810822730656,
   "grossProfit": 22.96,
   "feeExit": 1.1526,
-  "netProfit": 20.52,
+  "netProfit": 20.85,
   "exitFx": 1333.792,
   "exitForeignPrice": 0.0237872,
   "korbitPnl": -134.38,
@@ -1680,7 +1712,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": 0,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 0.33
  },
  {
   "id": 34,
@@ -1701,7 +1734,7 @@
   "exitPrice": 62.6060366256036,
   "grossProfit": 107.9,
   "feeExit": 2.7707,
-  "netProfit": 102.8,
+  "netProfit": 103,
   "exitFx": 1312.952,
   "exitForeignPrice": 0.046267,
   "korbitPnl": 554.37,
@@ -1731,7 +1764,8 @@
   "origKorbitQty": 34999,
   "entryNote": null,
   "budgetCapped": 0,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 0.2
  },
  {
   "id": 35,
@@ -1752,7 +1786,7 @@
   "exitPrice": 92.02013973491721,
   "grossProfit": -702.36,
   "feeExit": 3.6452,
-  "netProfit": -708.4,
+  "netProfit": -708.01,
   "exitFx": 1321.14,
   "exitForeignPrice": 0.086482,
   "korbitPnl": 1005.28,
@@ -1782,7 +1816,8 @@
   "origKorbitQty": 17323,
   "entryNote": null,
   "budgetCapped": 0,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 0.39
  },
  {
   "id": 36,
@@ -1803,7 +1838,7 @@
   "exitPrice": 57.8,
   "grossProfit": 13.16,
   "feeExit": 1.7174,
-  "netProfit": 9.14,
+  "netProfit": -14.02,
   "exitFx": 1325.98,
   "exitForeignPrice": 0.04272122,
   "korbitPnl": -638.45,
@@ -1833,7 +1868,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": 0,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": -23.16
  },
  {
   "id": 37,
@@ -1854,7 +1890,7 @@
   "exitPrice": 2812.2751142074276,
   "grossProfit": 72.45,
   "feeExit": 2.0805,
-  "netProfit": 68.08,
+  "netProfit": 60.12,
   "exitFx": 1317.701,
   "exitForeignPrice": 2.0615702,
   "korbitPnl": -191.46,
@@ -1884,7 +1920,8 @@
   "origKorbitQty": 591,
   "entryNote": null,
   "budgetCapped": 0,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": -7.96
  },
  {
   "id": 38,
@@ -1905,7 +1942,7 @@
   "exitPrice": 70.00358842784578,
   "grossProfit": 127.64,
   "feeExit": 0.9522,
-  "netProfit": 125.61,
+  "netProfit": 109.46,
   "exitFx": 1318.675,
   "exitForeignPrice": 0.05427,
   "korbitPnl": -70.38,
@@ -1935,7 +1972,8 @@
   "origKorbitQty": 14791,
   "entryNote": "LADDER",
   "budgetCapped": 0,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": -16.15
  },
  {
   "id": 39,
@@ -1956,7 +1994,7 @@
   "exitPrice": 61.53087810639965,
   "grossProfit": 72.48,
   "feeExit": 2.0144,
-  "netProfit": 68.21,
+  "netProfit": 70.39,
   "exitFx": 1355.78,
   "exitForeignPrice": 0.04461874758958702,
   "korbitPnl": -197.92,
@@ -1986,7 +2024,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": 0,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 2.18
  },
  {
   "id": 40,
@@ -2007,7 +2046,7 @@
   "exitPrice": 47.37,
   "grossProfit": 3.32,
   "feeExit": 0.4306,
-  "netProfit": 2.44,
+  "netProfit": -1.04,
   "exitFx": 1343.674,
   "exitForeignPrice": 0.0351444,
   "korbitPnl": -10.59,
@@ -2037,7 +2076,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": 0,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": -3.48
  },
  {
   "id": 41,
@@ -2058,7 +2098,7 @@
   "exitPrice": 48.308990652665095,
   "grossProfit": 9.53,
   "feeExit": 3.3824,
-  "netProfit": 3.89,
+  "netProfit": 17.13,
   "exitFx": 1327.89,
   "exitForeignPrice": 0.0361578,
   "korbitPnl": 1260.39,
@@ -2088,7 +2128,8 @@
   "origKorbitQty": 90129,
   "entryNote": null,
   "budgetCapped": 0,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 13.24
  },
  {
   "id": 42,
@@ -2109,7 +2150,7 @@
   "exitPrice": 9.725826629488953,
   "grossProfit": 17.96,
   "feeExit": 2.2051,
-  "netProfit": 13.51,
+  "netProfit": 5.42,
   "exitFx": 1326.365,
   "exitForeignPrice": 0.007179999999999999,
   "korbitPnl": -30.59,
@@ -2139,7 +2180,8 @@
   "origKorbitQty": 107846,
   "entryNote": null,
   "budgetCapped": 1,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": -8.09
  },
  {
   "id": 43,
@@ -2160,7 +2202,7 @@
   "exitPrice": 16698.815386204897,
   "grossProfit": 19.03,
   "feeExit": 0.4583,
-  "netProfit": 18.16,
+  "netProfit": 17.53,
   "exitFx": 1325.26,
   "exitForeignPrice": 12.07504,
   "korbitPnl": 64.34,
@@ -2190,7 +2232,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": 1,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": -0.63
  },
  {
   "id": 44,
@@ -2211,7 +2254,7 @@
   "exitPrice": 88300,
   "grossProfit": 2.49,
   "feeExit": 0.0947,
-  "netProfit": 2.3,
+  "netProfit": 2.45,
   "exitFx": 1353.067,
   "exitForeignPrice": 64.691,
   "korbitPnl": 6.11,
@@ -2241,7 +2284,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": 1,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 0.15
  },
  {
   "id": 45,
@@ -2262,7 +2306,7 @@
   "exitPrice": 6170,
   "grossProfit": 6.12,
   "feeExit": 0.4143,
-  "netProfit": 5.31,
+  "netProfit": 7.28,
   "exitFx": 1325.26,
   "exitForeignPrice": 4.561109,
   "korbitPnl": 22.01,
@@ -2292,7 +2336,8 @@
   "origKorbitQty": 30,
   "entryNote": null,
   "budgetCapped": 1,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 1.97
  },
  {
   "id": 46,
@@ -2313,7 +2358,7 @@
   "exitPrice": 19.756373815369667,
   "grossProfit": 45.69,
   "feeExit": 1.9264,
-  "netProfit": 41.49,
+  "netProfit": 41.98,
   "exitFx": 1325.29,
   "exitForeignPrice": 0.0146239,
   "korbitPnl": -365.18,
@@ -2343,7 +2388,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": 1,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 0.49
  },
  {
   "id": 47,
@@ -2364,7 +2410,7 @@
   "exitPrice": 2.5252204036863386,
   "grossProfit": 26.85,
   "feeExit": 2.2669,
-  "netProfit": 22.33,
+  "netProfit": 22.86,
   "exitFx": 1323.52,
   "exitForeignPrice": 0.0018607,
   "korbitPnl": 23.45,
@@ -2394,7 +2440,8 @@
   "origKorbitQty": 1061458,
   "entryNote": null,
   "budgetCapped": 0,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 0.53
  },
  {
   "id": 48,
@@ -2415,7 +2462,7 @@
   "exitPrice": 6074.8105047595545,
   "grossProfit": 11.79,
   "feeExit": 2.5534,
-  "netProfit": 6.98,
+  "netProfit": 10.75,
   "exitFx": 1342.541,
   "exitForeignPrice": 4.512,
   "korbitPnl": 348.4,
@@ -2445,7 +2492,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": 0,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 3.77
  },
  {
   "id": 49,
@@ -2466,7 +2514,7 @@
   "exitPrice": 9.51,
   "grossProfit": 74.51,
   "feeExit": 2.4282,
-  "netProfit": 69.82,
+  "netProfit": 68.88,
   "exitFx": 1326.981,
   "exitForeignPrice": 0.00694,
   "korbitPnl": 228.23,
@@ -2496,7 +2544,8 @@
   "origKorbitQty": 276334,
   "entryNote": null,
   "budgetCapped": 0,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": -0.94
  },
  {
   "id": 50,
@@ -2517,7 +2566,7 @@
   "exitPrice": 1900000,
   "grossProfit": 23.82,
   "feeExit": 2.2727,
-  "netProfit": 19.29,
+  "netProfit": 19.45,
   "exitFx": 1349.21,
   "exitForeignPrice": 1391.68,
   "korbitPnl": 42,
@@ -2547,7 +2596,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": 1,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 0.16
  },
  {
   "id": 51,
@@ -2568,7 +2618,7 @@
   "exitPrice": 77050,
   "grossProfit": 5.08,
   "feeExit": 2.3259,
-  "netProfit": 0.5,
+  "netProfit": 3.62,
   "exitFx": 1339.08,
   "exitForeignPrice": 56.75000000000001,
   "korbitPnl": 81.12,
@@ -2598,7 +2648,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": 0,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 3.12
  },
  {
   "id": 52,
@@ -2619,7 +2670,7 @@
   "exitPrice": 64.24,
   "grossProfit": -10.97,
   "feeExit": 2.4049,
-  "netProfit": -15.63,
+  "netProfit": -11.89,
   "exitFx": 1338.593,
   "exitForeignPrice": 0.04732,
   "korbitPnl": 147.04,
@@ -2649,7 +2700,8 @@
   "origKorbitQty": 9622,
   "entryNote": null,
   "budgetCapped": 0,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 3.74
  },
  {
   "id": 53,
@@ -2670,7 +2722,7 @@
   "exitPrice": 123362.66144578312,
   "grossProfit": -0.96,
   "feeExit": 0.6842,
-  "netProfit": -2.29,
+  "netProfit": -1.98,
   "exitFx": 1338.78,
   "exitForeignPrice": 91.1655,
   "korbitPnl": 35.65,
@@ -2700,7 +2752,8 @@
   "origKorbitQty": 3.7,
   "entryNote": null,
   "budgetCapped": 1,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 0.31
  },
  {
   "id": 54,
@@ -2721,7 +2774,7 @@
   "exitPrice": 57.21026414966327,
   "grossProfit": -27.67,
   "feeExit": 1.6222,
-  "netProfit": -30.82,
+  "netProfit": -21.01,
   "exitFx": 1334.36,
   "exitForeignPrice": 0.0429104,
   "korbitPnl": 80.33,
@@ -2751,7 +2804,8 @@
   "origKorbitQty": 38588,
   "entryNote": null,
   "budgetCapped": 0,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 9.81
  },
  {
   "id": 55,
@@ -2772,7 +2826,7 @@
   "exitPrice": 76.82761680987491,
   "grossProfit": -6.95,
   "feeExit": 0.919,
-  "netProfit": -8.48,
+  "netProfit": -13.31,
   "exitFx": 1336.983,
   "exitForeignPrice": 0.05731474,
   "korbitPnl": 331.24,
@@ -2802,7 +2856,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": 1,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": -4.83
  },
  {
   "id": 56,
@@ -2823,7 +2878,7 @@
   "exitPrice": 15.36623406704311,
   "grossProfit": -1.17,
   "feeExit": 2.9093,
-  "netProfit": -6.36,
+  "netProfit": -1.46,
   "exitFx": 1334.022,
   "exitForeignPrice": 0.0115272,
   "korbitPnl": 693,
@@ -2853,7 +2908,8 @@
   "origKorbitQty": 158590,
   "entryNote": null,
   "budgetCapped": 1,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 4.9
  },
  {
   "id": 57,
@@ -2874,7 +2930,7 @@
   "exitPrice": 71.31045703837279,
   "grossProfit": 13.62,
   "feeExit": 2.0114,
-  "netProfit": 9.33,
+  "netProfit": -7.58,
   "exitFx": 1334.022,
   "exitForeignPrice": 0.0529374,
   "korbitPnl": -289.56,
@@ -2904,7 +2960,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": 0,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": -16.91
  },
  {
   "id": 58,
@@ -2925,7 +2982,7 @@
   "exitPrice": 87600,
   "grossProfit": 3.69,
   "feeExit": 2.1668,
-  "netProfit": -0.75,
+  "netProfit": 3.52,
   "exitFx": 1331.282,
   "exitForeignPrice": 65.311,
   "korbitPnl": -122.81,
@@ -2955,7 +3012,8 @@
   "origKorbitQty": null,
   "entryNote": null,
   "budgetCapped": 0,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 4.27
  },
  {
   "id": 59,
@@ -2976,7 +3034,7 @@
   "exitPrice": 213,
   "grossProfit": 41.43,
   "feeExit": 1.8004,
-  "netProfit": 37.35,
+  "netProfit": -60.24,
   "exitFx": 1339.135,
   "exitForeignPrice": 0.1558422,
   "korbitPnl": -502.49,
@@ -3006,14 +3064,15 @@
   "origKorbitQty": 4380,
   "entryNote": null,
   "budgetCapped": 1,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": -97.59
  },
  {
   "id": 60,
   "mode": "live",
   "foreign_ex": "binance",
   "coin": "AAVE",
-  "status": "OPEN",
+  "status": "CLOSED",
   "entryTime": "2026-12-28T07:50:07.222Z",
   "entryPremium": -0.2146,
   "entryMa": 1.029597564612326,
@@ -3022,16 +3081,16 @@
   "feeEntry": 2.2711,
   "entryForeignPrice": 91.18887364727901,
   "entryFx": 1340.0017398859754,
-  "exitTime": null,
-  "exitPremium": null,
-  "exitPrice": null,
-  "grossProfit": null,
-  "feeExit": null,
-  "netProfit": null,
-  "exitFx": null,
-  "exitForeignPrice": null,
-  "korbitPnl": null,
-  "foreignPnl": null,
+  "exitTime": "2026-12-30T04:13:06.899Z",
+  "exitPremium": 0.9973,
+  "exitPrice": 120519.45414202167,
+  "grossProfit": 20.26,
+  "feeExit": 2.2386,
+  "netProfit": 15.63,
+  "exitFx": 1334.78,
+  "exitForeignPrice": 89.4,
+  "korbitPnl": -29.29,
+  "foreignPnl": 49.55,
   "forceReason": null,
   "n8nId": null,
   "qty": 27.7,
@@ -3057,7 +3116,8 @@
   "origKorbitQty": 20.8,
   "entryNote": null,
   "budgetCapped": 0,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": -0.12
  },
  {
   "id": 61,
@@ -3108,7 +3168,8 @@
   "origKorbitQty": 2202.8,
   "entryNote": null,
   "budgetCapped": 0,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 0.61
  },
  {
   "id": 62,
@@ -3129,7 +3190,7 @@
   "exitPrice": 4969.860080141264,
   "grossProfit": 68.45,
   "feeExit": 0.9094,
-  "netProfit": 66.64,
+  "netProfit": 71.71,
   "exitFx": 1331.33,
   "exitForeignPrice": 3.7747928,
   "korbitPnl": 48.94,
@@ -3159,7 +3220,8 @@
   "origKorbitQty": null,
   "entryNote": "LADDER",
   "budgetCapped": 0,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 5.07
  },
  {
   "id": 63,
@@ -3210,6 +3272,59 @@
   "origKorbitQty": null,
   "entryNote": "LADDER",
   "budgetCapped": 0,
-  "specialUsd": null
+  "specialUsd": null,
+  "fundingUsd": 0
+ },
+ {
+  "id": 64,
+  "mode": "live",
+  "foreign_ex": "binance",
+  "coin": "MAGMA",
+  "status": "CLOSED",
+  "entryTime": "2026-12-30T17:11:06.530Z",
+  "entryPremium": -8.5753,
+  "entryMa": -0.26571129831516394,
+  "entryPrice": 9444.217431674073,
+  "positionSize": 954.66,
+  "feeEntry": 0.904,
+  "entryForeignPrice": 7.7348519,
+  "entryFx": 1335.52,
+  "exitTime": "2026-12-30T18:57:06.218Z",
+  "exitPremium": -2.8686,
+  "exitPrice": 7462.831785481481,
+  "grossProfit": 67.18,
+  "feeExit": 0.6901,
+  "netProfit": 65.59,
+  "exitFx": 1335.41,
+  "exitForeignPrice": 5.7534613,
+  "korbitPnl": -200.3,
+  "foreignPnl": 267.49,
+  "forceReason": "LADDER_TP",
+  "n8nId": null,
+  "qty": 135,
+  "korbitQty": 135,
+  "tag": "MAGMA-myae6uzy",
+  "closedQty": 0,
+  "exitKrwAmt": 0,
+  "exitKrwQty": 0,
+  "exitUsdtAmt": 0,
+  "feeExitAcc": 0,
+  "note": null,
+  "plannedUsd": 2909.31,
+  "depthKrw": 20770665,
+  "depthCapped": 0,
+  "topupCount": null,
+  "origEntryPremium": null,
+  "origEntryPrice": null,
+  "origEntryForeignPrice": null,
+  "origEntryFx": null,
+  "origPositionSize": null,
+  "origFeeEntry": null,
+  "origQty": null,
+  "origKorbitQty": null,
+  "entryNote": "LADDER",
+  "budgetCapped": 0,
+  "specialUsd": null,
+  "fundingUsd": 0
  }
 ]
